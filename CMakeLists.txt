@@ -9,4 +9,5 @@ add_executable(Maze
     solver/DFSSolver.cpp
     solver/BFSSolver.cpp
     solver/BidirectionalSolver.cpp
+    solver/AStarSolver.cpp
 )

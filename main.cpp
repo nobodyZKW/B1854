@@ -4,6 +4,7 @@
 #include "solver/DFSSolver.h"
 #include "solver/BFSSolver.h"
 #include "solver/BidirectionalSolver.h"
+#include "solver/AStarSolver.h"
 
 int main() {
     // Create and generate a maze
@@ -30,6 +31,13 @@ int main() {
     auto bidirectionalPath = bidirectional.solve(maze);
     maze.print(bidirectionalPath);
     std::cout << "Bidirectional Search visited " << bidirectional.stats.visitedCells << " cells to find the solution." << std::endl;
+
+    // Solve using A* Search
+    std::cout << "\nSolving maze using A* Search:" << std::endl;
+    AStarSolver astar;
+    auto astarPath = astar.solve(maze);
+    maze.print(astarPath);
+    std::cout << "A* Search visited " << astar.stats.visitedCells << " cells to find the solution." << std::endl;
 
     return 0;
 }
